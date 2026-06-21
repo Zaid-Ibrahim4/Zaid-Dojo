@@ -1,0 +1,49 @@
+{
+  "learner_id": "demo-001",
+  "name": "Sample Learner",
+  "note": "Dummy profile for testing resume. Not a real person.",
+  "created": "2026-06-01",
+  "level": "developing",
+  "strengths": [
+    "risk awareness"
+  ],
+  "weaknesses": [
+    "compliance",
+    "justification"
+  ],
+  "history": [
+    {
+      "session": 1,
+      "scenario": "The AI hiring tool",
+      "score": 7,
+      "band": "developing",
+      "decisions": [
+        "allowed auto reject with no review",
+        "added candidate notice",
+        "ran a bias check"
+      ]
+    },
+    {
+      "session": 1,
+      "scenario": "The customer chatbot and personal data",
+      "score": 9,
+      "band": "developing",
+      "decisions": [
+        "set 90 day retention",
+        "added AI notice",
+        "restricted log access"
+      ]
+    },
+    {
+      "session": 2,
+      "scenario": "Shadow AI",
+      "score": 6,
+      "band": "developing",
+      "decisions": [
+        "banned the public tool",
+        "did not provide an alternative"
+      ]
+    }
+  ],
+  "resume_hint": "Next session should drill compliance and justification, starting at a developing level scenario."
+}
