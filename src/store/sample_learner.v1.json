@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "learner_id": "demo-001",
+  "name": "Sample Learner",
+  "note": "Dummy profile for testing resume. Not a real person.",
+  "created": "2026-06-01",
+  "last_seen": "2026-06-08T09:45:00Z",
+
+  "level": "developing",
+  "skills": {
+    "compliance":     { "avg": 1.33, "count": 3 },
+    "risk_awareness": { "avg": 2.67, "count": 3 },
+    "practicality":   { "avg": 2.33, "count": 3 },
+    "justification":  { "avg": 1.00, "count": 3 }
+  },
+  "strengths":  ["risk_awareness"],
+  "weaknesses": ["compliance", "justification"],
+  "resume": {
+    "next_level": "developing",
+    "focus": ["compliance", "justification"],
+    "note": "Drill compliance and justification at a developing-level scenario."
+  },
+
+  "history": [
+    {
+      "session_id": "demo-001-s1",
+      "learner_id": "demo-001",
+      "played_at": "2026-06-01T10:15:00Z",
+      "scenario_id": "seed-01",
+      "scenario_title": "The AI hiring tool",
+      "scenario_level": "developing",
+      "decisions": [
+        { "point_id": "dp1", "choice": "allowed auto reject with no review" },
+        { "point_id": "dp2", "choice": "added candidate notice" },
+        { "point_id": "dp3", "choice": "ran a bias check" }
+      ],
+      "scores": { "compliance": 1, "risk_awareness": 3, "practicality": 2, "justification": 1 },
+      "total": 7,
+      "band": "developing",
+      "feedback": "Good risk instincts; weak on the legal basis and on explaining why."
+    },
+    {
+      "session_id": "demo-001-s2",
+      "learner_id": "demo-001",
+      "played_at": "2026-06-01T10:40:00Z",
+      "scenario_id": "seed-02",
+      "scenario_title": "The customer chatbot and personal data",
+      "scenario_level": "developing",
+      "decisions": [
+        { "point_id": "dp1", "choice": "set 90 day retention" },
+        { "point_id": "dp2", "choice": "added AI notice" },
+        { "point_id": "dp3", "choice": "restricted log access" }
+      ],
+      "scores": { "compliance": 2, "risk_awareness": 3, "practicality": 3, "justification": 1 },
+      "total": 9,
+      "band": "developing",
+      "feedback": "Strong, practical controls; still light on explaining why."
+    },
+    {
+      "session_id": "demo-001-s3",
+      "learner_id": "demo-001",
+      "played_at": "2026-06-08T09:20:00Z",
+      "scenario_id": "seed-04",
+      "scenario_title": "Shadow AI",
+      "scenario_level": "developing",
+      "decisions": [
+        { "point_id": "dp1", "choice": "banned the public tool" },
+        { "point_id": "dp2", "choice": "did not provide a safe alternative or policy" }
+      ],
+      "scores": { "compliance": 1, "risk_awareness": 2, "practicality": 2, "justification": 1 },
+      "total": 6,
+      "band": "developing",
+      "feedback": "Banning alone; missed providing a safe alternative, and thin on justification."
+    }
+  ]
+}

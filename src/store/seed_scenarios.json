@@ -1,0 +1,134 @@
+[
+  {
+    "schema_version": 1,
+    "scenario_id": "seed-01",
+    "title": "The AI hiring tool",
+    "source": "seed",
+    "level": "developing",
+    "topic": "hiring_and_bias",
+    "situation": "A client wants to deploy an AI tool that screens job applicants.",
+    "decision_points": [
+      {
+        "id": "dp1",
+        "prompt": "Do you allow it to auto-reject candidates with no human review?",
+        "good_move": "Require human review of negative decisions.",
+        "dimensions": ["compliance", "risk_awareness"]
+      },
+      {
+        "id": "dp2",
+        "prompt": "What do you tell candidates about the use of AI?",
+        "good_move": "Be transparent that AI screening is used.",
+        "dimensions": ["compliance", "justification"]
+      },
+      {
+        "id": "dp3",
+        "prompt": "How do you check the tool for bias before launch?",
+        "good_move": "Run a bias assessment before launch.",
+        "dimensions": ["risk_awareness", "practicality"]
+      }
+    ],
+    "generated_from": null
+  },
+  {
+    "schema_version": 1,
+    "scenario_id": "seed-02",
+    "title": "The customer chatbot and personal data",
+    "source": "seed",
+    "level": "developing",
+    "topic": "data_retention_and_security",
+    "situation": "A support chatbot stores full chat logs, including personal data, with no retention limit.",
+    "decision_points": [
+      {
+        "id": "dp1",
+        "prompt": "Do you set a retention period?",
+        "good_move": "Set a defined retention period.",
+        "dimensions": ["compliance", "practicality"]
+      },
+      {
+        "id": "dp2",
+        "prompt": "Do you tell customers their data is processed by AI?",
+        "good_move": "Give customers clear notice that AI processes their data.",
+        "dimensions": ["compliance", "justification"]
+      },
+      {
+        "id": "dp3",
+        "prompt": "How do you secure the logs?",
+        "good_move": "Apply strong access controls, aligned to the PDPL controls.",
+        "dimensions": ["risk_awareness", "practicality"]
+      }
+    ],
+    "generated_from": null
+  },
+  {
+    "schema_version": 1,
+    "scenario_id": "seed-03",
+    "title": "The cross border model",
+    "source": "seed",
+    "level": "strong",
+    "topic": "cross_border_transfer",
+    "situation": "A team wants to send customer data to a model hosted in a country with no adequacy decision.",
+    "decision_points": [
+      {
+        "id": "dp1",
+        "prompt": "Is the transfer allowed as it stands?",
+        "good_move": "Identify that there is no adequacy decision, so the transfer is not allowed by default.",
+        "dimensions": ["compliance", "risk_awareness"]
+      },
+      {
+        "id": "dp2",
+        "prompt": "What safeguard or legal basis do you use?",
+        "good_move": "Use a valid basis such as explicit consent or contractual necessity, with safeguards.",
+        "dimensions": ["compliance", "justification"]
+      }
+    ],
+    "generated_from": null
+  },
+  {
+    "schema_version": 1,
+    "scenario_id": "seed-04",
+    "title": "Shadow AI",
+    "source": "seed",
+    "level": "developing",
+    "topic": "shadow_ai_and_data_leakage",
+    "situation": "Staff are pasting confidential documents into a public AI tool.",
+    "decision_points": [
+      {
+        "id": "dp1",
+        "prompt": "Do you ban it, allow it, or provide a safe alternative?",
+        "good_move": "Provide a safe, sanctioned alternative rather than only banning.",
+        "dimensions": ["practicality", "risk_awareness"]
+      },
+      {
+        "id": "dp2",
+        "prompt": "What policy and training do you put in place?",
+        "good_move": "Set a clear usage policy and train staff.",
+        "dimensions": ["compliance", "justification"]
+      }
+    ],
+    "generated_from": null
+  },
+  {
+    "schema_version": 1,
+    "scenario_id": "seed-05",
+    "title": "The automated decision appeal",
+    "source": "seed",
+    "level": "strong",
+    "topic": "automated_decisions_and_rights",
+    "situation": "A citizen wants to appeal a decision an AI system made about their benefits.",
+    "decision_points": [
+      {
+        "id": "dp1",
+        "prompt": "Do they have a right to human review?",
+        "good_move": "Recognise the right not to be subject to a solely automated decision.",
+        "dimensions": ["compliance", "risk_awareness"]
+      },
+      {
+        "id": "dp2",
+        "prompt": "What do you provide them?",
+        "good_move": "Provide a human review path for the decision.",
+        "dimensions": ["practicality", "justification"]
+      }
+    ],
+    "generated_from": null
+  }
+]
