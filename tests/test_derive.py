@@ -15,7 +15,7 @@ STORE = os.path.join(HERE, "..", "src", "store")
 SAMPLE = os.path.join(STORE, "sample_learner.v1.json")
 
 sys.path.insert(0, STORE)
-import derive  # noqa: E402  (import after sys.path tweak on purpose)
+import derive 
 
 
 def load_sample():

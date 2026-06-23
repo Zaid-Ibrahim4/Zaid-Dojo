@@ -5,9 +5,6 @@ Intern: Zaid. Development track. Teaching project — explain every step.
 
 **To resume in a new session:** open Claude Code in this folder and say
 **"read PROGRESS.md and continue."**
-
-_Last updated: 2026-06-21_
-
 ---
 
 ## Done so far
@@ -23,6 +20,14 @@ _Last updated: 2026-06-21_
    (source of truth) into all derived fields. `recompute_derived()` is the entry point.
 5. **First test passing** — `tests/test_derive.py`: proves the sample is a *fixed point*
    (recompute derived fields from sessions → identical). Run: `python tests/test_derive.py`.
+6. **Store I/O layer (the hands)** — `src/store/store.py`: the only module that touches
+   disk. `Store` loads/saves learner profiles, exposes the scenario bank read-only, and
+   `record_session()` does the schema's three-step line: append session → `recompute_derived`
+   → atomic save. New learners are built source-only and run through `recompute_derived` too,
+   so even a zero-session profile's derived fields are computed, never hand-written.
+7. **Store test passing** — `tests/test_store.py`: replays the sample's three sessions through
+   a fresh `Store` on a temp dir, writes to disk, reloads, and gets the committed sample's
+   derived fields back byte-for-byte. Run: `python tests/test_store.py`.
 
 ## Decisions locked (see SCHEMA.md "Design decisions")
 
@@ -30,20 +35,26 @@ _Last updated: 2026-06-21_
 - Resume scope: **between scenarios** (only completed sessions persisted).
 - Derived rules pinned in `derive.py`: strength avg ≥ 2.5, weakness ≤ 1.5;
   level = replay bands in time order (strong→up, needs_support→down, developing→stay).
+- **Storage layout: one JSON file per learner** at `data/learners/<id>.json` (the last
+  open item from SCHEMA.md). Filename is the index; saves are isolated + atomic. `data/`
+  is gitignored. Swapping to SQLite later touches only `store.py`.
 
 ## Next step (start here)
 
-Build the **Store I/O layer** — the other half of the store:
-- A `Store` class (suggested `src/store/store.py`).
-- **Recommended layout (needs Zaid's confirm):** JSON, one file per learner at
-  `data/learners/<learner_id>.json`; find a returning learner by id.
-- Load the scenario bank from `seed_scenarios.json`.
-- `record_session()` = append a completed session, then call `recompute_derived`, then save.
-- Keep all disk access inside `Store` so a later swap to SQLite touches only that class.
+The store (brain + hands) is done. Move on to the **agents**, starting with the
+**evaluator subagent** — the piece that turns a learner's free-text decisions into the
+four 0–3 `scores` that `record_session` consumes:
+- Input: a scenario (`situation` + `decision_points` with their `good_move` anchors) and
+  the learner's answers. Output: `{ scores: {compliance, risk_awareness, practicality,
+  justification}, feedback }`. `total`/`band` are derived downstream — don't ask the model
+  for them.
+- Wire it with the Claude Agent SDK on the Netveva Claude subscription
+  (sign in via `claude` → `/login`; **never** set `ANTHROPIC_API_KEY`). `pip install claude-agent-sdk`.
+- The scoring anchors already live per-beat in `seed_scenarios.json` (`good_move` +
+  `dimensions`), so the evaluator has something concrete to score against.
 
 ## After that
 
-- Evaluator subagent (scores decisions → bands).
-- Game master agent (runs + generates scenarios, resumes a returning learner).
-- Wire agents with the Claude Agent SDK on the Netveva Claude subscription
-  (sign in via `claude` → `/login`; never set `ANTHROPIC_API_KEY`).
+- Game master agent (runs + generates scenarios, resumes a returning learner via
+  `Store.get_or_create_learner` + `profile["resume"]`).
+- `main.py` loop wiring game master + evaluator + `Store` together.
