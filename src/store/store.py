@@ -103,13 +103,6 @@ class Store:
         return profile
 
     def create_learner(self, learner_id: str, name: str) -> dict:
-        """Make a brand-new, empty profile and persist it.
-
-        Note we don't hand-write the derived fields (skills/level/resume) — we
-        build only the SOURCE fields and run them through `recompute_derived`,
-        exactly like a real session would. So even a zero-session learner's
-        derived fields are *computed*, never guessed. Same path, every time.
-        """
         if self.exists(learner_id):
             raise ValueError(f"learner '{learner_id}' already exists")
         profile = {
